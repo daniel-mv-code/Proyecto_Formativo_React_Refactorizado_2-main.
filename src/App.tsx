@@ -9,6 +9,7 @@ import UsuarioDetalle from './components/UsuarioDetalle';
 import ProductoDetalle from './components/ProductoDetalle';
 import VentaDetalle from './components/VentaDetalle';
 import NotificationPanel from './components/NotificationPanel';
+import GlobalStatsBar from './components/GlobalStatsBar';
 import './App.css';
 
 const paginas = [
@@ -39,6 +40,9 @@ const App: React.FC = () => {
         ))}
       </nav>
 
+      {/* Barra de Estado Global reactiva en tiempo real (Persistente en todas las rutas) */}
+      <GlobalStatsBar />
+
       <hr />
 
       <main>
@@ -55,6 +59,7 @@ const App: React.FC = () => {
         </Routes>
       </main>
       
+      {/* Componente independiente flotante con métricas y notificaciones de BD */}
       <NotificationPanel />
     </div>
   );
